@@ -27,27 +27,27 @@ int main(void) {
     double a, b, c;
     do {
         printf("\n=== Вариант 13: прямоугольный параллелепипед ===\n");
-        printf("1. Объём\n");
-        printf("2. Площадь поверхности\n");
+        printf("1. Объём (V)\n");
+        printf("2. Площадь полной поверхности (S)\n");
         printf("0. Выход\n");
         printf("Выберите пункт: ");
         scanf("%d", &choice);
         switch (choice) {
         case 1:
-            printf("Введите рёбра a, b, c: ");
+            printf("Введите длину a, ширину b и высоту c (в см): ");
             scanf("%lf %lf %lf", &a, &b, &c);
             if (a <= 0 || b <= 0 || c <= 0)
                 printf("Ошибка: рёбра должны быть больше нуля.\n");
             else
-                printf("Объём = %g\n", boxVolume(a, b, c));
+                printf("Объём V = a*b*c = %g куб. см\n", boxVolume(a, b, c));
             break;
         case 2:
-            printf("Введите рёбра a, b, c: ");
+            printf("Введите длину a, ширину b и высоту c (в см): ");
             scanf("%lf %lf %lf", &a, &b, &c);
             if (a <= 0 || b <= 0 || c <= 0)
                 printf("Ошибка: рёбра должны быть больше нуля.\n");
             else
-                printf("Площадь поверхности = %g\n", boxSurface(a, b, c));
+                printf("Площадь S = 2(ab+bc+ac) = %g кв. см\n", boxSurface(a, b, c));
             break;
         case 0:
             printf("Работа завершена.\n");
