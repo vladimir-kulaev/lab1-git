@@ -13,6 +13,11 @@ double boxVolume(double a, double b, double c) {
     return a * b * c;
 }
 
+// Площадь полной поверхности параллелепипеда с рёбрами a, b, c
+double boxSurface(double a, double b, double c) {
+    return 2 * (a * b + b * c + a * c);
+}
+
 // ===== Главная функция: меню =====
 int main(void) {
 #ifdef _WIN32
@@ -23,6 +28,7 @@ int main(void) {
     do {
         printf("\n=== Вариант 13: прямоугольный параллелепипед ===\n");
         printf("1. Объём\n");
+        printf("2. Площадь поверхности\n");
         printf("0. Выход\n");
         printf("Выберите пункт: ");
         scanf("%d", &choice);
@@ -34,6 +40,14 @@ int main(void) {
                 printf("Ошибка: рёбра должны быть больше нуля.\n");
             else
                 printf("Объём = %g\n", boxVolume(a, b, c));
+            break;
+        case 2:
+            printf("Введите рёбра a, b, c: ");
+            scanf("%lf %lf %lf", &a, &b, &c);
+            if (a <= 0 || b <= 0 || c <= 0)
+                printf("Ошибка: рёбра должны быть больше нуля.\n");
+            else
+                printf("Площадь поверхности = %g\n", boxSurface(a, b, c));
             break;
         case 0:
             printf("Работа завершена.\n");
